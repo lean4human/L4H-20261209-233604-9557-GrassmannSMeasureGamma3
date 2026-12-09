@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233604-9557-GrassmannSMeasureGamma3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_{1,2}$ be the real coefficient map of the Grassmann entwining Yang–Baxter map in equation (18), with three Grassmann generators and $(a,b)=(1,2)$. Write $x_{11}$ and $y_{11}$ for the scalar coefficients of $x_1$ and $y_1$. Set $m(z)=y_{11}^{-3}$ at an input point $z$. Does the identity\n$$\\det \\mathrm D S_{1,2}(z)=\\frac{m(z)}{m(S_{1,2}(z))}$$\nhold at every point $z$ with $x_{11}\\ne 0$ and $y_{11}\\ne 0$?",
+          "title": "Adamopoulou–Papamikos measure conjecture for the Grassmann entwining Yang–Baxter map S₁,₂ over real Γ(3)",
+          "value": "This is the first order beyond the two Grassmann algebras treated in detail in the paper. The identity tests whether the conjectured density persists on the 32-dimensional member of the hierarchy."
+        },
+        "zh": {
+          "statement": "在有三个生成元的实 Grassmann 代数上，令 $S_{1,2}$ 为式 (18) 中缠结 Yang–Baxter 映射在 $(a,b)=(1,2)$ 时的实系数映射。记 $x_{11}$、$y_{11}$ 分别为 $x_1$、$y_1$ 的标量系数，并令 $m(z)=y_{11}^{-3}$。是否对每个满足 $x_{11}\\ne 0$ 且 $y_{11}\\ne 0$ 的点 $z$ 都有\n$$\\det \\mathrm D S_{1,2}(z)=\\frac{m(z)}{m(S_{1,2}(z))}\\,?$$",
+          "title": "Adamopoulou–Papamikos 关于实 Grassmann 代数 Γ(3) 上缠结 Yang–Baxter 映射 S₁,₂ 的测度猜想",
+          "value": "论文详细讨论了一个和两个生成元的情形。本题检验生成元增加到三个时，猜想给出的密度是否仍适用于这一 32 维系数映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "P. Adamopoulou",
+          "G. Papamikos"
+        ],
+        "locator": "Section 5, p. 16 (PDF page 17), the final paragraph beginning “We conjecture that in Γ(n)”, restricted to the S clause over ℝ at n = 3 and (a,b) = (1,2).",
+        "path": "README.md",
+        "prior_credit": "Adamopoulou and Papamikos proposed the measure conjecture in arXiv v1 in 2023. The cited fixed TrureTuring Lean declaration refutes the real Γ(3) instance of the S clause at (a,b) = (1,2), where its counterexample has determinant 1/16 and required density ratio 1/8.",
+        "revision": "9dba9ddd7bc429a241a9a6a39596334f047aef9a",
+        "sha256": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920"
+      },
+      "state": "preparing",
+      "target_digest": "453731dde52c77f179828608ebd304f930999ab71a20eb549f00ae7cfc60cd2d"
+    }
+  }
 }
