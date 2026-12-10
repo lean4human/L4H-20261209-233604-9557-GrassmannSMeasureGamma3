@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero scalar coefficients are explicitly excluded by the source and by domain. Nilpotent coefficients remain unrestricted, and the output density uses v_1=x_1 as stated.",
+      "clause": "source-identity",
+      "conclusion": "The Lean equality compares jacobian 1 2 z with m z / m (F 1 2 z), matching det D S_{1,2}(z)=m(z)/m(S_{1,2}(z)) in the source.",
+      "definitions": "The source density is m(z)=y_{11}^{-3}, while the Lean m reads the cube of z(∅,2), the y_1 scalar coefficient, and applies the real inverse.",
+      "dependencies": "The cited result is imported from the fixed TrureTuring revision and proves the negation of the same claim. Its source file records the witness, derivative computation, density computation, and final theorem.",
+      "hypotheses": "The source fixes three real Grassmann generators and (a,b)=(1,2), with x_{11} and y_{11} nonzero. Lean fixes 1 and 2 in the proposition and encodes both inequalities in domain.",
+      "nonvacuity": "The fixed result theorem evaluates a domain witness with determinant 1/16 and density ratio 1/8, so the clause has an actual admissible point and the refutation is substantive.",
+      "quantifiers": "The source asks for equality at every z satisfying both nonzero scalar conditions. The Lean arrow from domain z under ∀ z preserves that universal implication without weakening or strengthening it.",
+      "scope_and_credit": "This clause is credited to Adamopoulou and Papamikos as the original 2023 conjecture, while the later TrureTuring declaration is credited only for the fixed formal disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exterior algebra includes the empty monomial, and the coordinate space includes all four monomials of each parity. The source does not request a reduced chart, so no coefficients are silently omitted.",
+      "clause": "source-definitions",
+      "conclusion": "The target's F and pack definitions implement the coefficient map with even and odd outputs in the source's listed slot order and retain the same Grassmann multiplication.",
+      "definitions": "The four-element Fin 4 slot and Finset (Fin 3) monomial index give four coefficients for each of the eight parity-labelled variables, yielding the stated 32-dimensional real coordinate space.",
+      "dependencies": "The target imports the exterior-algebra basis and defines coord, gmul, ginv, pick, pack, evenOut, and oddOut directly. These definitions are the ones imported by the proof file.",
+      "hypotheses": "Even variables are selected by card parity zero and odd variables by card parity one. The ginv definition inverts an even element from its nonzero scalar coefficient as required by the source.",
+      "nonvacuity": "The empty monomial coefficients are available as real scalars, and the fixed witness assigns nonzero values to the two required slots. The ambient coordinate type therefore contains admissible points.",
+      "quantifiers": "The source's Γ(3) restriction is a fixed ambient setting for the universally quantified coefficient point. Lean uses Fin 3 and the exterior algebra over ℝ, then quantifies over its coefficient space.",
+      "scope_and_credit": "The ambient algebra and map notation follow the cited paper's equations (4)-(5) and (18). The formal coordinate encoding is a Lean4Human contribution, with the paper authors retaining source credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate order is stated separately for even and odd monomials and no unsigned or superdeterminant convention is substituted. The source's excluded zero denominators remain excluded.",
+      "clause": "source-map-and-domain",
+      "conclusion": "The output F 1 2 is packed into the same parity-separated coefficient coordinates, so its Jacobian and density evaluation represent the source S_{1,2} identity.",
+      "definitions": "The frozen map equations define u_1,u_2,v_1,v_2 and ξ_1,ξ_2,η_1,η_2 using gmul and ginv. In particular v_1=x_1, which supplies the output y_1 scalar coefficient.",
+      "dependencies": "The target's jacobian uses fderiv and LinearMap.det, while the fixed result imports the same construction and proves the witness computation. Server CI remains responsible for final elaboration and proof verification.",
+      "hypotheses": "The parameter pair is fixed to (1,2), and the inverse factors use the nonzero scalar coefficients of x_1 and y_1. The Lean definitions use the corresponding slots 0 and 2.",
+      "nonvacuity": "At the fixed admissible witness, the upstream determinant lemma and density-ratio lemma produce distinct values 1/16 and 1/8. This directly tests the requested equality in the stated coordinate convention.",
+      "quantifiers": "The source's determinant is the ordinary signed determinant in the explicitly fixed coordinate order. Lean applies LinearMap.det to the real derivative in the full coefficient space, preserving that target convention.",
+      "scope_and_credit": "The ordering and Jacobian convention are attributed to Section 4 and equation (18) of the cited paper. The fixed declaration is a reusable later formalization and is linked as prior-solution evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91f49fd97502366997d40086f53cbe8816f4467c6390de98dcecc6bc61ffe697",
+  "repository": "lean4human/L4H-20261209-233604-9557-GrassmannSMeasureGamma3",
+  "reviewer_operation": "site-review-gbI2DZ-7SkC8vOO-BQla6IkM67qhPlLL5MwXU3xs2Mg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewer checked the complete frozen statement and assumptions in both locales, the source location in Section 5, equation (18), the Jacobian convention in Section 4, the parity and coefficient chart, the nonzero scalar domain, and the output convention used in m(S(z)). The formula-render record at KaTeX 0.19.1 contains no warnings. The independent Lean comparison covers every substantive condition and the fixed upstream declaration covers the disproof direction.",
+  "source_digest": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920",
+  "target_id": "proposition"
+}
