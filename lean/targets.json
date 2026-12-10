@@ -24,6 +24,30 @@
           "value": "论文详细讨论了一个和两个生成元的情形。本题检验生成元增加到三个时，猜想给出的密度是否仍适用于这一 32 维系数映射。"
         }
       },
+      "review": {
+        "boundary_cases": "Points with either scalar coefficient zero are outside the requested domain and are excluded by the source question. No extra restriction on nilpotent coefficients is introduced. The formula-render record reports no KaTeX warnings for either locale.",
+        "correspondence": {
+          "conclusion": "The Lean proposition universally quantifies z and equates the ordinary determinant of fderiv F 1 2 with m z divided by m (F 1 2 z), exactly expressing the displayed source identity.",
+          "correspondence": "The map equations, slot orders, parity separation, density definition, and output convention v_1=x_1 agree with the frozen README and Target.lean. The upstream declaration uses the same coefficient chart and target.",
+          "definitions": "The source's real Grassmann algebra Γ(3), parity assignments, ordered monomial coefficients, inversion of even denominators, and four slots are represented by the exterior-algebra coordinate types and pick, pack, gmul, and ginv definitions.",
+          "hypotheses": "The fixed parameters are a=1 and b=2. The Lean domain requires the scalar coefficients z(∅,0) and z(∅,2) to be nonzero, matching x_{11}≠0 and y_{11}≠0.",
+          "reviewer": "site-review-gbI2DZ-7SkC8vOO-BQla6IkM67qhPlLL5MwXU3xs2Mg",
+          "scope": "This review covers the real Γ(3) S clause at (a,b)=(1,2), including the bilingual statement and assumptions, with the companion R and T clauses recorded separately as related questions.",
+          "source_statement": "The source asks whether the displayed Jacobian-to-density identity holds at every point of the S_{1,2} coefficient map with nonzero scalar coefficients x_{11} and y_{11}."
+        },
+        "dependencies": "The Lean target imports the exterior-algebra basis, inverse derivative, and determinant modules. The solution imports the target and the fixed TrureTuring revision b253d330cf4d798996da941c53ba792e34f46e40, whose result theorem has the required negation type.",
+        "domains": "The domain is the open scalar-coefficient condition x_{11}≠0 and y_{11}≠0. The implementation uses z(∅,0) and z(∅,2), the unit coefficients of x_1 and y_1, so the denominator inversions are defined on the intended domain.",
+        "evidence": {
+          "audit_sha256": "103e2d1ffd3de27e33be37e361ba73c2e0bf49ab0f4a11d34d09967a4bc7e2b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91f49fd97502366997d40086f53cbe8816f4467c6390de98dcecc6bc61ffe697"
+        },
+        "nonvacuity": "The fixed upstream refutation supplies a concrete z0 in the domain and computes a Jacobian of 1/16 while the required density ratio is 1/8. Thus the universal claim has a witnessed counterexample and is not vacuous.",
+        "preparer": "site-publication-9dba9ddd7bc429a241a9a6a39596334f047aef9a",
+        "reviewer": "site-review-gbI2DZ-7SkC8vOO-BQla6IkM67qhPlLL5MwXU3xs2Mg",
+        "source_sha256": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920",
+        "target_digest": "453731dde52c77f179828608ebd304f930999ab71a20eb549f00ae7cfc60cd2d"
+      },
       "source": {
         "authors": [
           "P. Adamopoulou",
@@ -35,7 +59,7 @@
         "revision": "9dba9ddd7bc429a241a9a6a39596334f047aef9a",
         "sha256": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "453731dde52c77f179828608ebd304f930999ab71a20eb549f00ae7cfc60cd2d"
     }
   }
