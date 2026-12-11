@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the identity\n$$\\det \\mathrm D S_{1,2}(z)=\\frac{m(z)}{m(S_{1,2}(z))}$$\nhold at every point $z$ with $x_{11}\\ne 0$ and $y_{11}\\ne 0$?",
+      "id": "source-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ z : GrassmannSMeasure.X, GrassmannSMeasure.domain z →\n    GrassmannSMeasure.jacobian 1 2 z =\n      GrassmannSMeasure.m z / GrassmannSMeasure.m (GrassmannSMeasure.F 1 2 z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $\\Gamma(3)=\\bigwedge_{\\mathbb R}(\\mathbb R^3)$ and expand in the ordered monomials in the three generators, including the unit. The variables $x_1,x_2,y_1,y_2$ have even parity, and $\\chi_1,\\chi_2,\\psi_1,\\psi_2$ have odd parity.",
+      "id": "source-definitions",
+      "lean_fragment": "abbrev GrassmannSMeasure.Mon := Finset (Fin 3)\nabbrev GrassmannSMeasure.G := ExteriorAlgebra ℝ (Fin 3 → ℝ)\nabbrev GrassmannSMeasure.C := GrassmannSMeasure.Mon → ℝ\nabbrev GrassmannSMeasure.X := (GrassmannSMeasure.Mon × Fin 4) → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each even monomial, use the slot order $(x_1,x_2,y_1,y_2)$ in the input and $(u_1,u_2,v_1,v_2)$ in the output. For each odd monomial, use $(\\chi_1,\\chi_2,\\psi_1,\\psi_2)$ and $(\\xi_1,\\xi_2,\\eta_1,\\eta_2)$. Take the ordinary signed determinant of the real derivative in these coefficient coordinates, as in the convention of §4. In $m(S_{1,2}(z))$, the scalar coefficient in the $y_1$ slot is that of $v_1=x_1$.",
+      "id": "source-map-and-domain",
+      "lean_fragment": "def GrassmannSMeasure.domain (z : GrassmannSMeasure.X) : Prop :=\n  z (∅, 0) ≠ 0 ∧ z (∅, 2) ≠ 0\n\nnoncomputable def GrassmannSMeasure.m (z : GrassmannSMeasure.X) : ℝ := (z (∅, 2) ^ 3)⁻¹\n\nnoncomputable def GrassmannSMeasure.jacobian (a b : ℝ) (z : GrassmannSMeasure.X) : ℝ :=\n  LinearMap.det (fderiv ℝ (GrassmannSMeasure.F a b) z).toLinearMap\n\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9dba9ddd7bc429a241a9a6a39596334f047aef9a",
+  "reading": {
+    "en": {
+      "contribution": "The target models the 32-dimensional real coefficient map in the ordered exterior-algebra monomial basis, uses the ordinary real Jacobian determinant, and defines m(z)=y_{11}^{-3}. It retains the source map, density, parameter choice, and domain.",
+      "credit": "P. Adamopoulou and G. Papamikos proposed the conjecture in arXiv:2311.18673v1, Section 5, p. 16 (PDF p. 17). The fixed TrureTuring declaration is cited as a later disproof of this instance.",
+      "motivation": "The final paragraph of Section 5 proposes a universal measure-preservation identity for S_{a,b}. This review isolates its real Γ(3) instance at (a,b)=(1,2) and checks the quantifier over every point in the stated domain.",
+      "statement": "Let $S_{1,2}$ be the real coefficient map of the Grassmann entwining Yang–Baxter map in equation (18), with three Grassmann generators and $(a,b)=(1,2)$. Write $x_{11}$ and $y_{11}$ for the scalar coefficients of $x_1$ and $y_1$. Set $m(z)=y_{11}^{-3}$ at an input point $z$. Does the identity\n$$\\det \\mathrm D S_{1,2}(z)=\\frac{m(z)}{m(S_{1,2}(z))}$$\nhold at every point $z$ with $x_{11}\\ne 0$ and $y_{11}\\ne 0$?",
+      "title": "Adamopoulou–Papamikos measure conjecture for the Grassmann entwining Yang–Baxter map S₁,₂ over real Γ(3)"
+    },
+    "zh": {
+      "contribution": "目标用有序外代数单项式基表示 32 维实系数映射，采用普通实雅可比行列式并定义 m(z)=y_{11}^{-3}，保留原文的映射、密度、参数和定义域。",
+      "credit": "P. Adamopoulou 与 G. Papamikos 在 arXiv:2311.18673v1 第 5 节第 16 页（PDF 第 17 页）提出该猜想。固定的 TrureTuring 声明作为这一实例的后续否证被引用。",
+      "motivation": "论文第 5 节末段提出对 S_{a,b} 的普遍测度保持恒等式。本审核固定其在实 Γ(3)、(a,b)=(1,2) 的实例，并核对“定义域内每一点”这一全称量词。",
+      "statement": "在有三个生成元的实 Grassmann 代数上，令 $S_{1,2}$ 为式 (18) 中缠结 Yang–Baxter 映射在 $(a,b)=(1,2)$ 时的实系数映射。记 $x_{11}$、$y_{11}$ 分别为 $x_1$、$y_1$ 的标量系数，并令 $m(z)=y_{11}^{-3}$。是否对每个满足 $x_{11}\\ne 0$ 且 $y_{11}\\ne 0$ 的点 $z$ 都有\n$$\\det \\mathrm D S_{1,2}(z)=\\frac{m(z)}{m(S_{1,2}(z))}\\,?$$",
+      "title": "Adamopoulou–Papamikos 关于实 Grassmann 代数 Γ(3) 上缠结 Yang–Baxter 映射 S₁,₂ 的测度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233604-9557-GrassmannSMeasureGamma3",
+  "review_scope": {
+    "boundary_cases": "Points with either scalar coefficient zero are outside the requested domain and are excluded by the source question. No extra restriction on nilpotent coefficients is introduced. The formula-render record reports no KaTeX warnings for either locale.",
+    "correspondence": {
+      "conclusion": "The Lean proposition universally quantifies z and equates the ordinary determinant of fderiv F 1 2 with m z divided by m (F 1 2 z), exactly expressing the displayed source identity.",
+      "correspondence": "The map equations, slot orders, parity separation, density definition, and output convention v_1=x_1 agree with the frozen README and Target.lean. The upstream declaration uses the same coefficient chart and target.",
+      "definitions": "The source's real Grassmann algebra Γ(3), parity assignments, ordered monomial coefficients, inversion of even denominators, and four slots are represented by the exterior-algebra coordinate types and pick, pack, gmul, and ginv definitions.",
+      "hypotheses": "The fixed parameters are a=1 and b=2. The Lean domain requires the scalar coefficients z(∅,0) and z(∅,2) to be nonzero, matching x_{11}≠0 and y_{11}≠0.",
+      "reviewer": "site-review-gbI2DZ-7SkC8vOO-BQla6IkM67qhPlLL5MwXU3xs2Mg",
+      "scope": "This review covers the real Γ(3) S clause at (a,b)=(1,2), including the bilingual statement and assumptions, with the companion R and T clauses recorded separately as related questions.",
+      "source_statement": "The source asks whether the displayed Jacobian-to-density identity holds at every point of the S_{1,2} coefficient map with nonzero scalar coefficients x_{11} and y_{11}."
+    },
+    "dependencies": "The Lean target imports the exterior-algebra basis, inverse derivative, and determinant modules. The solution imports the target and the fixed TrureTuring revision b253d330cf4d798996da941c53ba792e34f46e40, whose result theorem has the required negation type.",
+    "domains": "The domain is the open scalar-coefficient condition x_{11}≠0 and y_{11}≠0. The implementation uses z(∅,0) and z(∅,2), the unit coefficients of x_1 and y_1, so the denominator inversions are defined on the intended domain.",
+    "nonvacuity": "The fixed upstream refutation supplies a concrete z0 in the domain and computes a Jacobian of 1/16 while the required density ratio is 1/8. Thus the universal claim has a witnessed counterexample and is not vacuous.",
+    "preparer": "site-publication-9dba9ddd7bc429a241a9a6a39596334f047aef9a",
+    "reviewer": "site-review-gbI2DZ-7SkC8vOO-BQla6IkM67qhPlLL5MwXU3xs2Mg",
+    "source_sha256": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920",
+    "target_digest": "453731dde52c77f179828608ebd304f930999ab71a20eb549f00ae7cfc60cd2d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Adamopoulou",
+      "G. Papamikos"
+    ],
+    "locator": "Section 5, p. 16 (PDF page 17), the final paragraph beginning “We conjecture that in Γ(n)”, restricted to the S clause over ℝ at n = 3 and (a,b) = (1,2).",
+    "path": "README.md",
+    "prior_credit": "Adamopoulou and Papamikos proposed the measure conjecture in arXiv v1 in 2023. The cited fixed TrureTuring Lean declaration refutes the real Γ(3) instance of the S clause at (a,b) = (1,2), where its counterexample has determinant 1/16 and required density ratio 1/8.",
+    "revision": "9dba9ddd7bc429a241a9a6a39596334f047aef9a",
+    "sha256": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920"
+  },
+  "source_digest": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920",
+  "sources": {
+    "README.md": {
+      "sha256": "e1d203a42cbaabd4ac670a244128cd71b5acf986a27f8d83dd5e157757eb2920"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.LinearAlgebra.Determinant\n\n/- The real coefficient map of equation (18) in arXiv:2311.18673v1.\n   The definitions follow the fixed TrureTuring statement. -/\nabbrev GrassmannSMeasure.Mon := Finset (Fin 3)\nabbrev GrassmannSMeasure.G := ExteriorAlgebra ℝ (Fin 3 → ℝ)\nabbrev GrassmannSMeasure.C := GrassmannSMeasure.Mon → ℝ\nabbrev GrassmannSMeasure.X := (GrassmannSMeasure.Mon × Fin 4) → ℝ\n\nnoncomputable def GrassmannSMeasure.monomialBasis :\n    Module.Basis GrassmannSMeasure.Mon ℝ GrassmannSMeasure.G :=\n  (Pi.basisFun ℝ (Fin 3)).ExteriorAlgebra\n\nnoncomputable def GrassmannSMeasure.coord :\n    GrassmannSMeasure.G ≃ₗ[ℝ] GrassmannSMeasure.C :=\n  GrassmannSMeasure.monomialBasis.equivFun\n\nnoncomputable def GrassmannSMeasure.unitC : GrassmannSMeasure.C :=\n  GrassmannSMeasure.coord 1\n\nnoncomputable def GrassmannSMeasure.gmul (u v : GrassmannSMeasure.C) : GrassmannSMeasure.C :=\n  GrassmannSMeasure.coord (GrassmannSMeasure.coord.symm u * GrassmannSMeasure.coord.symm v)\n\n/-- Inversion of an even element with nonzero scalar coefficient. -/\nnoncomputable def GrassmannSMeasure.ginv (u : GrassmannSMeasure.C) : GrassmannSMeasure.C :=\n  (u ∅)⁻¹ • GrassmannSMeasure.unitC -\n    ((u ∅)⁻¹)^2 • (u - (u ∅) • GrassmannSMeasure.unitC)\n\n/-- Take the coefficients of parity p in slot j. -/\nnoncomputable def GrassmannSMeasure.pick (p : ℕ) (j : Fin 4) :\n    GrassmannSMeasure.X →L[ℝ] GrassmannSMeasure.C :=\n  ContinuousLinearMap.pi fun s =>\n    if s.card % 2 = p then ContinuousLinearMap.proj (s, j) else 0\n\ndef GrassmannSMeasure.pack (e o : Fin 4 → GrassmannSMeasure.C) : GrassmannSMeasure.X :=\n  fun i => if i.1.card % 2 = 0 then e i.2 i.1 else o i.2 i.1\n\nnoncomputable def GrassmannSMeasure.ratio (z : GrassmannSMeasure.X) : GrassmannSMeasure.C :=\n  GrassmannSMeasure.gmul (GrassmannSMeasure.pick 0 2 z)\n    (GrassmannSMeasure.ginv (GrassmannSMeasure.pick 0 0 z))\n\nnoncomputable def GrassmannSMeasure.evenOut (a b : ℝ) (z : GrassmannSMeasure.X) :\n    Fin 4 → GrassmannSMeasure.C :=\n  let gmul := GrassmannSMeasure.gmul\n  let ginv := GrassmannSMeasure.ginv\n  let unitC := GrassmannSMeasure.unitC\n  let x1 := GrassmannSMeasure.pick 0 0 z\n  let x2 := GrassmannSMeasure.pick 0 1 z\n  let y1 := GrassmannSMeasure.pick 0 2 z\n  let y2 := GrassmannSMeasure.pick 0 3 z\n  let chi1 := GrassmannSMeasure.pick 1 0 z\n  let chi2 := GrassmannSMeasure.pick 1 1 z\n  let psi1 := GrassmannSMeasure.pick 1 2 z\n  let psi2 := GrassmannSMeasure.pick 1 3 z\n  ![gmul (gmul (gmul y1 y1) (unitC + gmul chi1 psi2)) (ginv (b • x1))\n      + b⁻¹ • gmul y1 (y2 - a • unitC - gmul psi1 psi2),\n    b • ginv y1, x1, a • unitC + gmul x1 x2 - GrassmannSMeasure.ratio z + gmul chi1 chi2]\n\nnoncomputable def GrassmannSMeasure.oddOut (z : GrassmannSMeasure.X) :\n    Fin 4 → GrassmannSMeasure.C :=\n  let pick := GrassmannSMeasure.pick\n  let gmul := GrassmannSMeasure.gmul\n  let ratio := GrassmannSMeasure.ratio z\n  ![pick 1 2 z - gmul ratio (pick 1 0 z), pick 1 3 z,\n    pick 1 0 z, pick 1 1 z + gmul ratio (pick 1 3 z)]\n\nnoncomputable def GrassmannSMeasure.F (a b : ℝ) (z : GrassmannSMeasure.X) :\n    GrassmannSMeasure.X :=\n  GrassmannSMeasure.pack (GrassmannSMeasure.evenOut a b z) (GrassmannSMeasure.oddOut z)\n\ndef GrassmannSMeasure.domain (z : GrassmannSMeasure.X) : Prop :=\n  z (∅, 0) ≠ 0 ∧ z (∅, 2) ≠ 0\n\nnoncomputable def GrassmannSMeasure.m (z : GrassmannSMeasure.X) : ℝ := (z (∅, 2) ^ 3)⁻¹\n\nnoncomputable def GrassmannSMeasure.jacobian (a b : ℝ) (z : GrassmannSMeasure.X) : ℝ :=\n  LinearMap.det (fderiv ℝ (GrassmannSMeasure.F a b) z).toLinearMap\n\n/-- The measure-preservation conjecture for the real Γ(3) coefficient map S at (1, 2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ z : GrassmannSMeasure.X, GrassmannSMeasure.domain z →\n    GrassmannSMeasure.jacobian 1 2 z =\n      GrassmannSMeasure.m z / GrassmannSMeasure.m (GrassmannSMeasure.F 1 2 z)\n",
+    "state": "preparing",
+    "target_digest": "453731dde52c77f179828608ebd304f930999ab71a20eb549f00ae7cfc60cd2d"
+  },
+  "target_id": "proposition"
+}
